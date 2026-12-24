@@ -45,3 +45,7 @@ L'IndexedDB n'est pas une garantie de confidentialité : stockage non chiffré p
 `npm test` : 8 tests automatisés (dont persistance IndexedDB simulée), 7 scénarios métier (indicateurs, rangs, validation, FLNE et transmission).
 `npm run build` : vérification TypeScript et bundle Vite.
 La navigation interactive et l'installation PWA restent à vérifier sur un véritable smartphone ; le navigateur de l'environnement de développement n'a pas démarré.
+
+## Présentation graphique
+
+La variante visuelle s'inspire de l'identité du service statistique public adoptée par l'Insee le 3 septembre 2025 ([communiqué de l'Insee](https://www.insee.fr/fr/information/8636821)). Palette Populi : marine `#202b54`, bleu `#264b9b`, violet `#6846ad`, fonds blancs et gris froids. Ces valeurs sont une interprétation graphique, pas des codes certifiés de la charte officielle. Les couleurs de statut restent sémantiques. Aucun logo officiel repris. Navigation de bureau horizontale, navigation mobile inférieure, listes structurées et indicateurs regroupés. Le modèle métier, les données synthétiques et le stockage local restent inchangés.
