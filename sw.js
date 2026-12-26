@@ -1,1 +1,15 @@
-const CACHE='populi-app-'+"assets/index-2f7vInTN.css|assets/index-BWeOsWEo.js|ba1cc3a2765a";const ASSETS=["./","./index.html","./manifest.webmanifest","./icon.svg","./assets/index-2f7vInTN.css","./assets/index-BWeOsWEo.js"];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('populi-demo-')||k.startsWith('populi-app-'))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>{if(e.request.mode==='navigate'){try{return await fetch(e.request)}catch{return await c.match('./index.html')}}const hit=await c.match(e.request);if(hit)return hit;const response=await fetch(e.request);if(response.ok&&new URL(e.request.url).pathname.includes('/geo/'))await c.put(e.request,response.clone());return response}))});
+const CACHE='populi-app-v3-'+"1ea4f640151693b0";
+const ASSETS=["./index.html","./assets/index-2f7vInTN.css","./assets/index-CAWaxg6R.js","./manifest.webmanifest","./icon.svg","./geo/9da34f5bc3764ce0/290190116.geojson.gz","./geo/9da34f5bc3764ce0/290190117.geojson.gz","./geo/9da34f5bc3764ce0/290190119.geojson.gz","./geo/9da34f5bc3764ce0/addresses.json.gz","./geo/9da34f5bc3764ce0/manifest.json","./geo/9da34f5bc3764ce0/overview.geojson.gz"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('populi-demo-')||k.startsWith('populi-app-'))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  e.respondWith(caches.open(CACHE).then(async c=>{
+    if(e.request.mode==='navigate'){
+      try{const response=await fetch(e.request,{cache:'no-cache'});if(response.ok)return response;}catch{}
+      return (await c.match(new URL('index.html',self.registration.scope)))||Response.error();
+    }
+    const hit=await c.match(e.request);if(hit)return hit;
+    return fetch(e.request);
+  }));
+});
