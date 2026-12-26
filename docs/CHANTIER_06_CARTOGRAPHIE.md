@@ -1,4 +1,5 @@
 # Chantier 06 — référentiel géographique de Brest
+> Rapport historique du snapshot communal initial. Le périmètre web actuel est limité aux trois IRIS documentés dans [CHANTIER_06_SECTEURS.md](CHANTIER_06_SECTEURS.md).
 
 ## Périmètre
 

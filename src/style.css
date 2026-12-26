@@ -222,3 +222,8 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8p
 .geo-controls input,.geo-controls select { min-height:42px; padding:8px 10px; font:inherit; font-size:14px; color:var(--ink); background:#fff; border:1px solid #aab4ca; border-radius:2px; }
 .geo-map .geo-road-name { background:transparent; color:#4b505b; border:0; box-shadow:none; padding:1px; font-size:10px; font-weight:500; text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff; pointer-events:none; }
 .geo-map .geo-road-name::before { display:none; }
+
+/* Fond OSM monochrome ; les contours vectoriels IGN restent indépendants des tuiles. */
+.geo-map { background:#eee; }
+.geo-map .osm-monochrome { filter:grayscale(100%) contrast(0.93) brightness(1.05); }
+.geo-map .leaflet-control-attribution { background:rgba(255,255,255,.92); }

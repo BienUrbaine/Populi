@@ -14,7 +14,9 @@ function snapshot<T>(name:string):T{const b=readFileSync(new URL(name,dir));retu
 test('référentiel public: intégrité des fichiers, clés et liaisons',()=>{
   const manifest=snapshot<GeoManifest>('manifest.json'), overview=snapshot<GeoLayer>('overview.geojson.gz'), addresses=snapshot<PublicAddress[]>('addresses.json.gz');
   assert.equal(manifest.commune,'29019');
-  assert.equal(overview.features.filter(f=>f.properties.kind==='iris').length,manifest.counts.iris);
+  assert.deepEqual(overview.features.map(f=>f.properties.code_iris).sort(),['290190116','290190117','290190119']);
+  assert.equal(manifest.counts.iris,3);
+  assert.deepEqual(manifest.details.map(d=>d.code).sort(),['290190116','290190117','290190119']);
   assert.equal(addresses.length,manifest.counts.adresses);
   assert.equal(new Set(addresses.map(a=>a[0])).size,addresses.length);
   const buildingIds=new Set<string>();
@@ -31,5 +33,7 @@ test('référentiel public: intégrité des fichiers, clés et liaisons',()=>{
   assert.equal(buildingIds.size,manifest.counts.batiments);
   assert.ok(addresses.every(a=>a[8].every(id=>buildingIds.has(id))));
   assert.ok(addresses.every(a=>a[7]!=='non_resolue'||a[8].length===0));
-  assert.ok(filterAddresses(addresses,'rue de siam','').length>0);
+  assert.ok(addresses.every(a=>['290190116','290190117','290190119'].includes(a[5]??'')));
+  assert.ok(filterAddresses(addresses,'rue de la porte','').length>0);
+  assert.equal(filterAddresses(addresses,'rue de siam','').length,0);
 });

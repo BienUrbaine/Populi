@@ -131,7 +131,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache',type=Path,default=ROOT/'data-geo/raw',help='Réutilise les pages WFS déjà téléchargées; nouveau dossier pour un nouveau millésime.')
     parser.add_argument('--out',type=Path,default=ROOT/'data-geo')
-    parser.add_argument('--web',type=Path,default=ROOT/'public/geo')
+    parser.add_argument('--web',type=Path,default=ROOT/'data-geo/web-full')
     args=parser.parse_args(); args.out.mkdir(parents=True,exist_ok=True); args.web.mkdir(parents=True,exist_ok=True)
     data,meta={},{}
     data['commune'],meta['commune']=fetch('commune',args.cache)

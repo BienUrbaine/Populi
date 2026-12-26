@@ -40,4 +40,4 @@ export async function geoJson<T>(name:string):Promise<T>{
   }
   return cache.get(name) as Promise<T>;
 }
-export const liaisonLabel=(s:string)=>({source:'Correspondance BAN PLUS',estimee:'Intersection estimée',ambigue:'Intersection ambiguë',non_resolue:'Aucun lien établi'}[s]??s);
+export const liaisonLabel=(s:string)=>({source:'Correspondance BAN PLUS',estimee:'Intersection estimée',ambigue:'Intersection ambiguë',non_resolue:'Aucun lien établi',hors_secteur:'Bâtiment lié hors secteur'}[s]??s);
