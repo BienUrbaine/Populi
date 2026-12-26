@@ -26,7 +26,7 @@ export default function BrestMap({collection,openAddress}:{collection:Data;openA
   const [query,setQuery]=useState(''),[iris,setIris]=useState(''),[selected,setSelected]=useState<PublicAddress|null>(null),[view,setView]=useState<MapView|null>(null);
   const [showAddresses,setShowAddresses]=useState(false),[showBuildings,setShowBuildings]=useState(true),[showMask,setShowMask]=useState(true),[base,setBase]=useState<Base>('osm'),[baseFailed,setBaseFailed]=useState(false),[expanded,setExpanded]=useState(false);
   const [locating,setLocating]=useState(false),[locationMessage,setLocationMessage]=useState(''),[heading,setHeading]=useState(false),[headingMessage,setHeadingMessage]=useState('');
-  const watch=useRef<number|null>(null),headingRef=useRef(false),gpsHeading=useRef<number|null>(null),lastCompass=useRef(0),lastFix=useRef<GeolocationPosition|null>(null),mounted=useRef(true);
+  const watch=useRef<number|null>(null),headingRef=useRef(false),gpsHeading=useRef<number|null>(null),lastCompass=useRef(0),mounted=useRef(true);
   const irisList=useMemo(()=>data?.overview.features.filter(f=>f.properties.kind==='iris').sort((a,b)=>(a.properties.nom_iris??'').localeCompare(b.properties.nom_iris??'','fr'))??[],[data]);
   const result=useMemo(()=>filterAddresses(data?.addresses??[],query,iris),[data,query,iris]);
   const byBuilding=useMemo(()=>{
@@ -71,7 +71,7 @@ export default function BrestMap({collection,openAddress}:{collection:Data;openA
     if(!restored)m.fitBounds(bounds(data.manifest.bbox),{padding:[20,20]});
     m.setMaxBounds(bounds(data.manifest.bbox).pad(.4));L.control.scale({imperial:false}).addTo(m);
     const panes=[['mask',330],['overview',350],['roads',410],['buildings',420],['addresses',450],['chosen',480],['gps',490],['irislabels',510]] as const;
-    for(const [name,z] of panes){m.createPane(name);const p=m.getPane(name)!;p.style.zIndex=String(z);if(name==='mask'||name==='irislabels'||name==='gps')p.style.pointerEvents='none';}
+    for(const [name,z] of panes){m.createPane(name,(name==='irislabels'?m.getPane('markerPane'):m.getPane('overlayPane'))?.parentElement??undefined);const p=m.getPane(name)!;p.style.zIndex=String(z);if(name==='mask'||name==='irislabels'||name==='gps')p.style.pointerEvents='none';}
     const renderers=Object.fromEntries(panes.map(([name])=>[name,L.svg({pane:name,padding:.5})]));
     map.current=m;addressRenderer.current=renderers.addresses;
     maskLayer.current=L.polygon(maskRings(data.overview),{pane:'mask',renderer:renderers.mask,stroke:false,fillColor:'#fff',fillOpacity:.65,fillRule:'evenodd',interactive:false}).addTo(m);
@@ -112,7 +112,7 @@ export default function BrestMap({collection,openAddress}:{collection:Data;openA
       else labelsLayer.current?.remove();
       const p=m.getCenter();try{localStorage.setItem(VIEW_KEY,JSON.stringify({lat:p.lat,lon:p.lng,zoom:m.getZoom()}));}catch{}
     };
-    m.on('moveend',update);update();
+    m.on('moveend rotateend',update);update();
     const observer=new ResizeObserver(()=>m.invalidateSize({pan:false}));observer.observe(mapRef.current);
     return()=>{observer.disconnect();m.stopHeadingUp();m.remove();map.current=null;overviewLayer.current=null;buildingLayer.current=null;roadLayer.current=null;addressLayer.current=null;chosenLayer.current=null;gpsLayer.current=null;labelsLayer.current=null;baseLayers.current=null;maskLayer.current=null;};
   },[data,byBuilding]);
@@ -153,11 +153,11 @@ export default function BrestMap({collection,openAddress}:{collection:Data;openA
     if(first)map.current.setView(point,18);
   };
   function locate(){
-    if(watch.current!==null){navigator.geolocation.clearWatch(watch.current);watch.current=null;setLocating(false);gpsLayer.current?.clearLayers();lastFix.current=null;gpsHeading.current=null;setLocationMessage('');return;}
+    if(watch.current!==null){navigator.geolocation.clearWatch(watch.current);watch.current=null;setLocating(false);gpsLayer.current?.clearLayers();gpsHeading.current=null;setLocationMessage('');return;}
     if(!navigator.geolocation){setLocationMessage('Géolocalisation indisponible sur cet appareil.');return;}
     setLocating(true);setLocationMessage('Recherche de la position…');let first=true;
     watch.current=navigator.geolocation.watchPosition(fix=>{
-      if(!mounted.current)return;lastFix.current=fix;gpsHeading.current=fix.coords.heading;
+      if(!mounted.current)return;gpsHeading.current=fix.coords.heading;
       renderFix(fix,first);first=false;
       if(headingRef.current&&typeof fix.coords.heading==='number'&&Number.isFinite(fix.coords.heading)&&Date.now()-lastCompass.current>3000){
         map.current?.setHeading(fix.coords.heading);setHeadingMessage('');
