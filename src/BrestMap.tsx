@@ -55,7 +55,7 @@ export default function BrestMap({collection,openAddress}:{collection:Data;openA
 
   useEffect(()=>{
     if(!data||!mapRef.current)return;
-    const m=L.map(mapRef.current,{preferCanvas:false,minZoom:14,maxZoom:20,zoomControl:true,attributionControl:true,rotate:true,bearing:0,touchRotate:false,shiftKeyRotate:false,dragRotate:false,rotateControl:false});
+    const m=L.map(mapRef.current,{preferCanvas:false,minZoom:14,maxZoom:20,zoomSnap:.5,zoomControl:true,attributionControl:true,rotate:true,bearing:0,touchRotate:false,shiftKeyRotate:false,dragRotate:false,rotateControl:false});
     m.attributionControl.setPrefix(false);
     m.attributionControl.addAttribution('IGN / Insee / BAN · Licence Ouverte 2.0');
     const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{className:'osm-monochrome',maxNativeZoom:19,maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',noWrap:true,keepBuffer:1});
@@ -79,8 +79,8 @@ export default function BrestMap({collection,openAddress}:{collection:Data;openA
     overviewLayer.current=L.geoJSON(data.overview,{pane:'overview',style:()=>({renderer:renderers.overview,color:'#3b335b',weight:2,fillColor:'#c9c1d9',fillOpacity:.015}),onEachFeature:(f,l)=>{
       if(f.properties.kind!=='iris')return;
       if(l instanceof L.Polygon){
-        const label=make('span',esc(f.properties.nom_iris).replace('Recouvrance-','Recouvrance – '),'iris-label');
-        L.marker(l.getBounds().getCenter(),{pane:'irislabels',icon:L.divIcon({html:label,className:'iris-label-anchor',iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(labelsLayer.current!);
+        const label=make('span',esc(f.properties.nom_iris).replace('Recouvrance-','Recouvrance\n'),'iris-label');
+        L.marker(l.getBounds().getCenter(),{pane:'irislabels',icon:L.divIcon({html:label,className:'iris-label-anchor',iconSize:[110,34],iconAnchor:[55,17]}),interactive:false,keyboard:false}).addTo(labelsLayer.current!);
       }
       l.on('click',()=>selectIris(f.properties.code_iris??'',m,data));
     }}).addTo(m);

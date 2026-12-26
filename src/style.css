@@ -240,8 +240,8 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8p
 .geo-expanded .geo-map { flex:1; height:auto; min-height:120px; }
 .geo-expanded .geo-controls { margin-bottom:8px; }
 .geo-expanded .geo-caption { flex-shrink:0; }
-.geo-map .iris-label-anchor { background:none; border:none; pointer-events:none; }
-.geo-map .iris-label { display:block; white-space:nowrap; transform:translate(-50%,-50%); background:rgba(255,255,255,.92); color:#202b54; font-size:11px; font-weight:650; padding:3px 5px; border:1px solid #d5d9df; text-align:center; }
+.geo-map .iris-label-anchor { background:none; border:none; pointer-events:none; display:flex; align-items:center; justify-content:center; }
+.geo-map .iris-label { display:block; width:max-content; white-space:pre-line; line-height:1.15; background:rgba(255,255,255,.92); color:#202b54; font-size:11px; font-weight:650; padding:3px 5px; border:1px solid #d5d9df; text-align:center; }
 .geo-legend { display:flex; flex-wrap:wrap; gap:6px 15px; font-size:12px; margin:5px 0; }
 .geo-legend span { display:flex; align-items:center; gap:6px; }
 .geo-legend i { width:13px; height:13px; border:1px solid #555; }
