@@ -27,7 +27,7 @@ export async function geoJson<T>(name:string):Promise<T>{
   if(!/^[a-z0-9.-]+$/.test(name))throw Error('Nom de ressource invalide');
   if(!cache.has(name)){
     const promise=(async()=>{
-      const response=await fetch(import.meta.env.BASE_URL+'geo/'+name);
+      const response=await fetch(import.meta.env.BASE_URL+__GEO_PATH__+name);
       if(!response.ok)throw Error('Fichier indisponible : '+name+' ('+response.status+')');
       if(!name.endsWith('.gz'))return response.json();
       const bytes=new Uint8Array(await response.arrayBuffer());
