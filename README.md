@@ -11,6 +11,7 @@ npm ci
 npm run dev
 npm test
 npm run build
+node scripts/verify-build.mjs
 npm run preview
 ```
 
@@ -18,10 +19,10 @@ Le build statique est dans `dist/`. HTTPS (ou localhost) permet l'installation P
 
 ## Périmètre
 
-- Carte : Prat Ledan, Recouvrance-Pontaniou, Recouvrance-Caffarelli ; contours des bâtiments IGN, points et recherche BAN, liens publics adresse-bâtiment. Fond OpenStreetMap désaturé, attribution visible.
+- Carte : Prat Ledan, Recouvrance-Pontaniou, Recouvrance-Caffarelli ; contours des bâtiments IGN, recherche BAN (points masqués par défaut), liens publics adresse-bâtiment. Masque extérieur, OSM désaturé ou orthophoto IGN, plein écran, cadrage mémorisé et localisation/orientation à la demande.
 - Reconnaissance, collecte et suivi : carnets initialement vides. Les adresses publiques ne sont pas des adresses attribuées au recensement et ne sont pas automatiquement importées. Les documents opérationnels sont attendus le 12 janvier 2027.
 - IndexedDB : adresses, logements, passages ; aucune donnée fictive dans l'application. L'ancienne base de démonstration est supprimée lors du lancement. Les tests utilisent des fixtures isolées.
-- Hors ligne : application et référentiels locaux précachés (environ 100 Ko) ; fond OSM uniquement en ligne, sans téléchargement anticipé ni cache PWA dédié.
+- Hors ligne : application et référentiels locaux précachés (environ 100 Ko) ; fonds OSM et orthophoto IGN uniquement en ligne, sans téléchargement anticipé ni cache PWA dédié.
 
 Le modèle métier provisoire hérite des six livrables de la PR #1. Les nomenclatures, délais, assiette de paiement et formats de restitution doivent être validés après formation. Aucun import opérationnel ni saisie nominative. IndexedDB n'est pas chiffrée par l'application ; toute utilisation réelle nécessite autorisation et validation de sécurité.
 

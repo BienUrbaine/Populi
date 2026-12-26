@@ -227,3 +227,31 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8p
 .geo-map { background:#eee; }
 .geo-map .osm-monochrome { filter:grayscale(100%) contrast(0.93) brightness(1.05); }
 .geo-map .leaflet-control-attribution { background:rgba(255,255,255,.92); }
+
+.geo-workspace { position:relative; }
+.geo-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin:0 0 8px; }
+.geo-toolbar .geo-toggles { margin:0; gap:12px; }
+.geo-tools { display:flex; gap:5px; align-items:center; }
+.geo-tools button { display:grid; place-items:center; min-width:40px; min-height:40px; padding:6px; }
+.geo-tools button[aria-pressed=true] { color:white; background:var(--navy); border-color:var(--navy); }
+.geo-base select { min-height:40px; max-width:160px; }
+.geo-notice { margin:3px 0 8px; font-size:12px; color:var(--muted); }
+.geo-workspace.geo-expanded { position:fixed; z-index:2000; inset:0; display:flex; flex-direction:column; padding:10px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); background:#fff; }
+.geo-expanded .geo-map { flex:1; height:auto; min-height:120px; }
+.geo-expanded .geo-controls { margin-bottom:8px; }
+.geo-expanded .geo-caption { flex-shrink:0; }
+.geo-map .iris-label-anchor { background:none; border:none; pointer-events:none; }
+.geo-map .iris-label { display:block; white-space:nowrap; transform:translate(-50%,-50%); background:rgba(255,255,255,.92); color:#202b54; font-size:11px; font-weight:650; padding:3px 5px; border:1px solid #d5d9df; text-align:center; }
+.geo-legend { display:flex; flex-wrap:wrap; gap:6px 15px; font-size:12px; margin:5px 0; }
+.geo-legend span { display:flex; align-items:center; gap:6px; }
+.geo-legend i { width:13px; height:13px; border:1px solid #555; }
+@media(max-width:680px) {
+  .geo-toolbar { gap:8px; }
+  .geo-toolbar .geo-toggles { width:100%; gap:10px; font-size:12px; }
+  .geo-tools { width:100%; justify-content:flex-end; }
+  .geo-tools .geo-base { margin-right:auto; }
+  .geo-expanded .geo-controls label { display:none; }
+  .geo-expanded .geo-controls { gap:5px; }
+  .geo-expanded .geo-caption { font-size:10px; gap:3px; margin:4px 0; }
+  .geo-map .iris-label { font-size:10px; padding:2px 3px; }
+}
