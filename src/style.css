@@ -200,3 +200,25 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8p
   .list-labels { grid-template-columns: 34px 1fr 52px; }
   .addresslist .badge { width: 53px; }
 }
+
+/* Référentiel public : contrôles sobres, espace de carte prépondérant. */
+.geo-controls { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto; align-items:end; gap:12px; margin:0 0 12px; }
+.geo-controls label { display:block; font-size:12px; font-weight:600; color:var(--navy); margin-bottom:5px; }
+.geo-controls input,.geo-controls select { width:100%; min-width:0; }
+.geo-search { position:relative; min-width:0; }
+.geo-results { position:absolute; top:100%; left:0; right:0; z-index:12; background:white; border:1px solid var(--line); max-height:260px; overflow:auto; }
+.geo-results button { display:flex; text-align:left; justify-content:space-between; border:0; border-bottom:1px solid var(--line); width:100%; padding:10px; white-space:normal; }
+.geo-results small { color:var(--muted); font-weight:400; margin-left:6px; }
+.geo-results p { padding:8px; margin:0; }
+.geo-toggles { display:flex; flex-wrap:wrap; gap:16px; margin:10px 0; font-size:13px; }
+.geo-toggles label { display:flex; gap:6px; align-items:center; }
+.geo-toggles input { width:auto; min-height:0; }
+.geo-map { height:clamp(420px,65vh,700px); background:#e4ebf1; }
+.geo-caption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted); margin:8px 0; font-size:12px; }
+.geo-map .geo-number { background:transparent; border:0; font-size:10px; color:#202b54; text-shadow:0 0 3px #fff,0 0 3px #fff; padding:0; }
+.geo-map .geo-number::before { display:none; }
+.geo-selection { margin-top:12px; }
+@media(max-width:680px) { .geo-controls { grid-template-columns:1fr 1fr; gap:8px; } .geo-search { grid-column:1/-1; } .geo-map { height:55vh; min-height:340px; } }
+.geo-controls input,.geo-controls select { min-height:42px; padding:8px 10px; font:inherit; font-size:14px; color:var(--ink); background:#fff; border:1px solid #aab4ca; border-radius:2px; }
+.geo-map .geo-road-name { background:transparent; color:#4b505b; border:0; box-shadow:none; padding:1px; font-size:10px; font-weight:500; text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff; pointer-events:none; }
+.geo-map .geo-road-name::before { display:none; }
