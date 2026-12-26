@@ -9,7 +9,7 @@ npm run dev -- --open '/?atelier=1'
 
 Ouvrir http://localhost:5173/?atelier=1 (ou le port indiqué par Vite). L'atelier local affiche 10 adresses inventées, 30 lignes logement (dont une rayée et cinq brouillons), trois secteurs inventés. Le jeu est chargé une seule fois puis conservé dans IndexedDB `populi-atelier-v1`. Le bouton Réinitialiser l'atelier demande confirmation et ne touche jamais la base `populi-collecte-v1`. Les dates de simulation sont relatives à la date d'initialisation afin d'éprouver les échéances dépassées et futures. Aucun nom, domicile, code d'accès, identifiant BAN, bâtiment réel ou coordonnée associé.
 
-Le build public ne contient ni le jeu de test ni l'interface d'atelier : Vite élimine la branche DEV. Même un paramètre atelier=1 sur GitHub Pages n'active pas l'atelier. La carte reste réelle et neutre à l'intérieur de l'atelier ; les correspondances carte-carnet sont couvertes par les tests de liaisons explicites, sans affecter de statut fictif à un bâtiment réel.
+L'atelier est également accessible sur GitHub Pages via le bouton « Ouvrir l’atelier » ou l'URL `?atelier=1`. Le jeu fictif est chargé à la demande depuis un module séparé (également précaché par la PWA). Le mode normal reste le mode par défaut ; « Quitter l’atelier » recharge le carnet normal sans modifier sa base. Un bandeau explicite indique le mode test. La carte reste réelle et neutre à l'intérieur de l'atelier ; les correspondances carte-carnet sont couvertes par les tests de liaisons explicites, sans affecter de statut fictif à un bâtiment réel.
 
 ## Scénarios
 

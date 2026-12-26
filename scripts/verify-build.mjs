@@ -37,8 +37,9 @@ for(const f of ['manifest.json',...manifest.details.map(d=>d.file)]){
 }
 console.log('Build PWA contrôlé : snapshot versionné et intégralement disponible sans réseau, ancien cache supprimé.');
 
-for(const f of readdirSync('dist/assets').filter(f=>f.endsWith('.js'))){
-  const js=read('assets/'+f).toString();
-  for(const marker of ['POPUli_ATELIER_SANDBOX_ONLY','Adresse test ','test-a-','test-l-','Atelier de développement'])assert.ok(!js.includes(marker),'Donnée de test dans le build : '+marker);
-}
-console.log('Build public : aucun jeu de test ni interface atelier embarqués.');
+const sandboxFiles=readdirSync('dist/assets').filter(f=>f.endsWith('.js')&&read('assets/'+f).toString().includes('test-a-'));
+assert.equal(sandboxFiles.length,1,'Le jeu de test doit rester dans un module distinct');
+assert.ok(sandboxFiles[0].startsWith('sandbox-'));
+assert.ok(!read(js).toString().includes('Adresse test '),'Le jeu de test ne doit pas être dans le bundle principal');
+assert.ok(cached.includes('assets/'+sandboxFiles[0]),'Atelier disponible hors ligne après installation');
+console.log('Build public : atelier chargé à la demande, module de test précaché.');
