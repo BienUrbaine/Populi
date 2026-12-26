@@ -36,3 +36,9 @@ for(const f of ['manifest.json',...manifest.details.map(d=>d.file)]){
   assert.deepEqual(res,read(path+f));
 }
 console.log('Build PWA contrôlé : snapshot versionné et intégralement disponible sans réseau, ancien cache supprimé.');
+
+for(const f of readdirSync('dist/assets').filter(f=>f.endsWith('.js'))){
+  const js=read('assets/'+f).toString();
+  for(const marker of ['POPUli_ATELIER_SANDBOX_ONLY','Adresse test ','test-a-','test-l-','Atelier de développement'])assert.ok(!js.includes(marker),'Donnée de test dans le build : '+marker);
+}
+console.log('Build public : aucun jeu de test ni interface atelier embarqués.');
