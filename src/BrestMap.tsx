@@ -33,7 +33,7 @@ export default function BrestMap(){
 
   useEffect(()=>{
     if(!data||!mapRef.current)return;setOsmFailed(false);
-    const m=L.map(mapRef.current,{preferCanvas:true,minZoom:14,maxZoom:20,zoomControl:true,attributionControl:true});
+    const m=L.map(mapRef.current,{preferCanvas:false,minZoom:14,maxZoom:20,zoomControl:true,attributionControl:true});
     m.attributionControl.setPrefix(false);
     m.attributionControl.addAttribution('IGN / Insee / BAN · Licence Ouverte 2.0');
     const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{className:'osm-monochrome',maxNativeZoom:19,maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',noWrap:true,keepBuffer:1}).addTo(m);
@@ -41,10 +41,10 @@ export default function BrestMap(){
     osm.on('load',()=>{if(!navigator.onLine)setOsmFailed(true);});
     m.fitBounds(bounds(data.manifest.bbox),{padding:[20,20]});m.setMaxBounds(bounds(data.manifest.bbox).pad(0.35));
     L.control.scale({imperial:false}).addTo(m);
-    // Dessin par canevas séparés : contours, voirie/bâti puis ponctuels.
+    // Dessin par couches SVG séparées : contours, voirie/bâti puis ponctuels.
     const panes=[['overview',350],['roads',410],['buildings',420],['addresses',450],['chosen',480]] as const;
     for(const [name,z] of panes){m.createPane(name);m.getPane(name)!.style.zIndex=String(z);}
-    const renderers=Object.fromEntries(panes.map(([name])=>[name,L.canvas({pane:name,padding:0.1})]));
+    const renderers=Object.fromEntries(panes.map(([name])=>[name,L.svg({pane:name,padding:0.1})]));
     map.current=m;addressRenderer.current=renderers.addresses;
     overviewLayer.current=L.geoJSON(data.overview,{pane:'overview',style:f=>({renderer:renderers.overview,color:'#3b335b',weight:2.5,fillColor:'#c9c1d9',fillOpacity:0.045}),onEachFeature:(f,l)=>{
       if(f.properties.kind!=='iris')return;
