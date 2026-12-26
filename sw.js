@@ -1,5 +1,5 @@
-const CACHE='populi-app-v3-'+"8ed917d6f0948cae";
-const ASSETS=["./index.html","./assets/index-B7quNiAH.css","./assets/index-B-w_22m1.js","./manifest.webmanifest","./icon.svg","./geo/9da34f5bc3764ce0/290190116.geojson.gz","./geo/9da34f5bc3764ce0/290190117.geojson.gz","./geo/9da34f5bc3764ce0/290190119.geojson.gz","./geo/9da34f5bc3764ce0/addresses.json.gz","./geo/9da34f5bc3764ce0/manifest.json","./geo/9da34f5bc3764ce0/overview.geojson.gz"];
+const CACHE='populi-app-v3-'+"851e054ddb668cda";
+const ASSETS=["./index.html","./assets/index-BI9XTQVy.css","./assets/index-D_CeEq35.js","./manifest.webmanifest","./icon.svg","./geo/9da34f5bc3764ce0/290190116.geojson.gz","./geo/9da34f5bc3764ce0/290190117.geojson.gz","./geo/9da34f5bc3764ce0/290190119.geojson.gz","./geo/9da34f5bc3764ce0/addresses.json.gz","./geo/9da34f5bc3764ce0/manifest.json","./geo/9da34f5bc3764ce0/overview.geojson.gz"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('populi-demo-')||k.startsWith('populi-app-'))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
