@@ -7,14 +7,14 @@ import {addressState,assignedBuildings} from './mapLogic';
 import {addressesForFilter,collectionStatus,selectAddresses,logTitle} from './workflow';
 import {read,write,emptyData} from './db';
 const now=new Date('2027-01-29T15:00:00+01:00');
-test('atelier : 10 adresses, 30 logements, trois secteurs et aucun lien avec le référentiel réel',()=>{
+test('atelier : 12 adresses, 30 logements, trois secteurs et aucun lien avec le référentiel réel',()=>{
  const d=sandbox(now);
- assert.equal(d.adresses.length,10); assert.equal(d.logements.length,30);
+ assert.equal(d.adresses.length,12); assert.equal(d.logements.length,30);
  assert.equal(new Set(d.adresses.map(a=>a.code_iris)).size,3);
  assert.ok(d.adresses.every(a=>a.id_adresse.startsWith('test-')&&!a.id_ban&&!a.id_batiment&&a.latitude===null&&a.longitude===null));
  assert.equal(assignedBuildings(d,[],new Set()).size,0);
  const c=counts(d,d.adresses,now);
- assert.deepEqual([c.A.length,c.V.length,c.L.length,c.C.length,c.T.length,c.relances.length,c.rayees.length],[8,4,24,6,4,2,1]);
+ assert.deepEqual([c.A.length,c.V.length,c.L.length,c.C.length,c.T.length,c.relances.length,c.rayees.length],[10,5,24,7,4,2,1]);
  assert.equal(collectionStatus(d,d.adresses[8]),'terminee'); assert.equal(collectionStatus(d,d.adresses[2]),'a_valider');
  assert.equal(addressState(d.adresses[8],d),'terminee');
  assert.ok(d.logements.some(l=>logTitle(l).includes('Entrée B')));
@@ -22,7 +22,7 @@ test('atelier : 10 adresses, 30 logements, trois secteurs et aucun lien avec le 
 test('recherche multi-termes et filtres combinés, sans faux écarts',()=>{
  const d=sandbox(now);
  assert.equal(selectAddresses(d,'immeuble entrée','TEST-1')[0].id_adresse,'test-a-2');
- assert.equal(selectAddresses(d,'secteur test c','').length,2);
+ assert.equal(selectAddresses(d,'secteur test c','').length,4);
  assert.deepEqual(addressesForFilter(d,d.adresses,'collecte','done').map(a=>a.id_adresse),['test-a-9']);
  assert.deepEqual(addressesForFilter(d,d.adresses,'reco','anomaly').map(a=>a.id_adresse),['test-a-3','test-a-8','test-a-10']);
  assert.equal(addressesForFilter(d,d.adresses,'collecte','late',now).length,1);

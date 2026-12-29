@@ -1,0 +1,66 @@
+.suivi{font-variant-numeric:tabular-nums;min-width:0}
+.suivi-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:0;margin-bottom:12px}
+.suivi-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:11px 20px;margin-bottom:-1px}
+.suivi-tabs button[aria-current]{background:white;border-bottom-color:var(--violet);color:var(--navy)}
+.suivi-tab-count{font-size:12px;font-weight:400;color:var(--muted)}
+.suivi-meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin:14px 0}
+.suivi-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--navy);border-left:1px solid var(--line);margin:0 0 22px;background:#fff}
+.suivi-metrics>div{padding:16px 18px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-height:110px}
+.suivi-metrics dt{font-size:13px;font-weight:600;color:var(--muted);line-height:1.35}
+.suivi-metrics dd{color:var(--navy);font-size:28px;line-height:1.15;font-weight:700;margin:7px 0 4px;letter-spacing:-.4px}
+.suivi-metrics small{font-size:12px;color:var(--muted);line-height:1.4;display:block}
+.suivi-section,.suivi-chart{background:#fff;border:1px solid var(--line);padding:20px;margin:18px 0;min-width:0}
+.suivi h3{font-size:16px;color:var(--navy);line-height:1.3;margin:0 0 14px}
+.suivi h2{color:var(--navy);font-size:19px;margin:0}
+.suivi-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
+.suivi-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.suivi-progress strong{color:var(--navy)}
+.suivi-track,.suivi-mini{background:#e8ebf1;height:9px;overflow:hidden}
+.suivi-track i,.suivi-mini i{display:block;height:100%}
+.suivi-progress .suivi-track{margin:8px 0 5px}
+.suivi-progress small,.suivi-table small,.suivi-pair small{font-size:12px;color:var(--muted);display:block;font-weight:400}
+.suivi-table-wrap{overflow-x:auto}
+.suivi-table{border-collapse:collapse;width:100%;font-size:13px;text-align:right}
+.suivi-table th,.suivi-table td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:middle}
+.suivi-table thead th{background:#eef0f6;color:var(--navy);font-size:12px;line-height:1.3}
+.suivi-table th:first-child{text-align:left;min-width:135px}
+.suivi-table tbody th{color:var(--navy);font-weight:600}
+.suivi-mini{height:5px;margin-bottom:5px;min-width:70px}
+.suivi-mini i{background:var(--violet)}
+.suivi-time-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 8px}
+.suivi-toggle{display:flex;flex-wrap:wrap;gap:0}
+.suivi-toggle button{font-size:13px;min-height:35px;padding:7px 12px;border-color:var(--line)}
+.suivi-toggle button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.suivi-note,.suivi-unit{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 14px}
+.suivi-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.suivi-chart{margin:0;padding:18px 16px}
+.suivi-chart h3{margin-bottom:3px}
+.suivi-plot{width:100%;min-height:240px}
+.suivi-plot svg{display:block;overflow:visible}
+.suivi-plot text{fill:var(--muted);font-size:11px}
+.suivi-plot rect:focus-visible{outline:none;stroke:var(--violet);stroke-width:1}
+.suivi-empty{display:flex;align-items:center;justify-content:center;min-height:225px;color:var(--muted);text-align:center;background:#f7f8fb;margin:0;padding:15px}
+.suivi-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0;color:var(--muted);font-size:12px}
+.suivi-legend span,.suivi-distribution span{display:inline-flex;align-items:center;gap:7px}
+.suivi-legend i,.suivi-distribution i{width:11px;height:11px;display:inline-block;flex-shrink:0}
+.suivi-tooltip{min-height:36px;font-size:12px;color:var(--muted);line-height:1.45;border-top:1px solid var(--line);padding-top:8px}
+.suivi-pair{display:grid;grid-template-columns:minmax(135px,1fr) 2fr;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.suivi-pair-row{display:flex;align-items:center;gap:9px;margin:4px 0}
+.suivi-pair-row .suivi-track{flex:1}
+.suivi-pair-row span{width:35px;text-align:right}
+.suivi-stacked{display:flex;height:24px;margin:18px 0 12px;background:#eef0f6}
+.suivi-distribution{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px}
+.suivi-distribution>div{display:grid;grid-template-columns:1fr 30px 58px;gap:7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.suivi-distribution strong,.suivi-distribution small{text-align:right}
+.suivi-control-toggle{margin:15px 0}
+.suivi-control{border-top:1px solid var(--line)}
+.suivi-control summary,.suivi-method summary{cursor:pointer;color:var(--navy);font-weight:600;padding:13px 0}
+.suivi-control summary span{float:right;font-weight:400;color:var(--muted)}
+.suivi-control-row{width:100%;border:0;border-top:1px solid #e8ebf1;justify-content:space-between;text-align:left;gap:10px;color:var(--ink);font-weight:400;padding:10px 6px}
+.suivi-control-row>span:first-child{flex:1;min-width:0}
+.suivi-control-row small{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
+.suivi-level{font-size:12px;font-weight:600;color:var(--amber);white-space:nowrap}
+.suivi-level.anomalie{color:#a12737}
+.suivi-method{margin:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:850px){.suivi-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.suivi-charts{grid-template-columns:1fr}}
+@media(max-width:560px){.suivi-tabs{display:grid;grid-template-columns:1fr 1fr}.suivi-tabs button{padding:10px 5px;font-size:13px}.suivi-meta{flex-wrap:wrap}.suivi-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.suivi-metrics>div{padding:12px;min-height:96px}.suivi-metrics dd{font-size:24px}.suivi-metrics dt{font-size:12px}.suivi-section,.suivi-chart{padding:13px}.suivi-progress-grid,.suivi-distribution{grid-template-columns:1fr;gap:10px}.suivi-time-head h2{font-size:16px}.suivi-toggle button{padding:6px 9px}.suivi-pair{grid-template-columns:1fr;gap:4px}.suivi-table th,.suivi-table td{padding:9px 8px}.suivi-control-row{font-size:13px}}

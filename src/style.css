@@ -54,6 +54,8 @@ header { background: white; border-top: 5px solid var(--navy); border-bottom: 1p
 main { max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; }
 .context { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; color: var(--muted); font-size: 12px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
 .heading { margin: 27px 0 23px; }
+.atelier-context { justify-content: flex-end; padding: 0; border: 0; text-align: right; }
+.atelier-context + .heading { margin-top: 6px; }
 .heading h1 { font-size: clamp(24px, 3vw, 33px); font-weight: 700; line-height: 1.2; margin: 4px 0; letter-spacing: -.75px; color: var(--navy); }
 .heading p { color: var(--muted); margin: 8px 0 0; }
 .eyebrow { font-size: 13px; color: var(--muted); font-weight: 600; }
@@ -261,10 +263,9 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8p
 .list-controls .search { flex:1 1 300px; margin:0; max-width:520px; }
 .sector-filter { display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:600; color:var(--navy); }
 .sector-filter select { min-height:44px; min-width:190px; border:1px solid #aeb8cc; background:white; padding:7px 10px; color:var(--ink); }
-.atelier-bar { display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; margin-top:12px; padding:10px 12px; border-left:3px solid var(--violet); background:#eee9f7; font-size:13px; }
-.atelier-bar span { color:var(--muted); flex:1; }
-.atelier-bar button { min-height:36px; font-size:12px; }
-@media(max-width:650px){ .list-controls { gap:8px; } .sector-filter { width:100%; } .list-controls .search { max-width:none; } .atelier-bar span { flex-basis:100%; } }
+@media(max-width:650px){ .list-controls { gap:8px; } .sector-filter { width:100%; } .list-controls .search { max-width:none; } }
 
+.header-right { flex-shrink: 0; }
 .mode-toggle { border-color:var(--line); font-size:13px; white-space:nowrap; padding:8px 12px; }
-@media(max-width:650px){ .mode-toggle { font-size:12px; padding:7px 9px; white-space:normal; } }
+@media(max-width:650px){ .header-right { flex-shrink: 1; } .mode-toggle { font-size:12px; padding:7px 9px; white-space:normal; } .atelier-context { padding-bottom: 0; } }
+@media(max-width:440px){ .headerin:has(.header-right button:nth-child(2)) { flex-wrap:wrap; } .header-right:has(button:nth-child(2)) { margin-left:auto; } }
